@@ -1,16 +1,16 @@
-# Bumblebee
+# Sakura Marginalia
 
-Review software supply-chain evidence and explain what it does—and does not—establish about an endpoint.
+<img src="assets/sakura-marginalia.png" width="96" height="96" alt="A cream report page with a dark Siamese ear and a pink petal bookmark.">
 
-The installable plugin provides one read-only review skill and command. Give it an existing scan summary, inventory report, or exposure finding; it helps distinguish current inventory, stale data, incomplete evidence, and server-verified exposure. It uses the host's configured model and available tools.
+Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.
 
-The scanner and Allura server integration are separate components. Installing this package does not install a scanner binary, start a scan, connect to a server, or enable ingestion.
+Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin an existing report from Perplexity’s Bumblebee scanner and a question. Sakura points to the relevant timestamp, package, or advisory and tells you where the evidence runs out.
 
 > **AI-Assisted Documentation** — this guide was prepared with AI assistance. Source code and current runtime evidence remain authoritative.
 
 ## Install and use
 
-In Claude Code:
+The install ID is `bumblebee`. In Claude Code, use the existing review command.
 
 ```text
 /plugin marketplace add Allura-Ecosystem/allura-plugins
@@ -20,9 +20,9 @@ In Claude Code:
 
 For Codex, use the [catalog installation guide](https://github.com/Allura-Ecosystem/allura-plugins#codex) and load the `bumblebee-review` skill through the available skill interface.
 
-Supply the evidence and a question, for example:
+Try this with a report you already have.
 
-> Review this scan summary. Identify its scope and timestamp, explain any held or stale state, and say which vulnerability claims still need server evidence.
+> Trace this finding to its package, version, and advisory. What has the server verified, and what evidence is missing?
 
 The [review skill](skills/bumblebee-review/SKILL.md) returns findings, source references, reported status, uncertainty, and missing evidence. It can also use an existing authorized read-only connector. It does not install packages, mint credentials, ingest records, promote batches, or remediate endpoints.
 

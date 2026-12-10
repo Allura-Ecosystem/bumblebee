@@ -1,9 +1,9 @@
 ---
 name: bumblebee-review
-description: Review supplied Bumblebee scan summaries, inventory freshness, held batches, and vulnerability exposure evidence without changing endpoint or server state.
+description: Use Sakura Marginalia to review existing Bumblebee reports for inventory freshness, held batches, and evidence of exposure.
 ---
 
-# Bumblebee evidence review
+# Sakura Marginalia evidence review
 
 Use this skill for read-only review of an existing scan or exposure report.
 

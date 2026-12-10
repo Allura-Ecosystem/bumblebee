@@ -1,7 +1,7 @@
 {
   "name": "bumblebee",
-  "version": "0.1.1",
-  "description": "Supply-chain threat intelligence plugin: pinned Bumblebee scanner wrapped as a governed, policy-gated Allura agent tool for read-only package inventory and vulnerability exposure.",
+  "version": "0.1.2",
+  "description": "Sakura Marginalia · Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.",
   "author": {
     "name": "Allura-Ecosystem"
   },
@@ -9,32 +9,29 @@
   "keywords": [
     "allura",
     "bumblebee",
+    "sakura-marginalia",
     "supply-chain",
-    "security",
-    "vulnerability",
-    "scanner",
-    "governance"
+    "inventory",
+    "evidence-review"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Bumblebee",
-    "shortDescription": "Supply-chain threat intelligence via governed scanner integration.",
-    "longDescription": "Bumblebee wraps a pinned upstream scanner (perplexityai/bumblebee v0.1.2) as a deterministic, policy-gated Allura agent tool. It provides read-only supply-chain inventory, vulnerability exposure intelligence, and downstream handoff to Allura's exposure and governed-response services with zero-trust, fail-closed gates at every stage.",
+    "displayName": "Sakura Marginalia",
+    "shortDescription": "Review the evidence behind a Bumblebee finding.",
+    "longDescription": "Sakura Marginalia is Allura’s read-only review plugin for reports from Perplexity’s Bumblebee scanner. Sakura points to the package, version, and advisory behind a finding and identifies missing evidence.",
     "developerName": "Allura-Ecosystem",
     "category": "Security",
     "capabilities": [
-      "Supply-Chain Inventory",
-      "Vulnerability Exposure",
-      "Governed Scanner Integration",
-      "Policy-Gated Ingestion",
-      "Threat Intelligence"
+      "Inventory Review",
+      "Exposure Evidence Review"
     ],
     "defaultPrompt": [
-      "Run a Bumblebee supply-chain scan.",
-      "Check vulnerability exposure for this endpoint.",
-      "Show the latest Bumblebee scan summary.",
-      "Promote the latest Bumblebee batch."
+      "Review this Bumblebee summary. What does it cover, and how current is the inventory?",
+      "This batch was held. What reason does the report give, and what can I still learn from it?",
+      "Trace this finding to its package, version, and advisory. What has the server verified, and what evidence is missing?"
     ],
-    "brandColor": "#FF4D1F"
+    "brandColor": "#A93E61",
+    "logo": "./assets/sakura-marginalia.png",
+    "composerIcon": "./assets/sakura-marginalia.png"
   }
 }

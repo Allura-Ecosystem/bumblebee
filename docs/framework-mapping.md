@@ -1,6 +1,6 @@
-# Framework Mapping — Bumblebee as an Allura Agent-Platform Instance
+# Framework mapping for the Bumblebee server integration
 
-> Bumblebee is one branch of the Allura ecosystem, not a standalone product. This doc maps its design to the platform's reusable framework, harness, memory, and governance primitives — the same primitives that other agent integrations compose.
+> Allura’s server integration handles inventory collected by Perplexity’s Bumblebee scanner. This guide maps the server components to the Allura platform.
 
 ## Platform Primitives Overview
 
@@ -107,7 +107,7 @@ Allura_Memory's `src/lib/` contains the framework primitives that bumblebee comp
 
 ## Pattern Summary
 
-The bumblebee plugin is a **concrete instance** of these reusable platform patterns:
+The Bumblebee server integration is a **concrete instance** of these reusable platform patterns:
 
 ```
 Allura platform primitives

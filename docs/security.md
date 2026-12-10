@@ -60,7 +60,7 @@ A hostile or runaway scanner payload must never be able to balloon the process b
 
 ## Zero-Trust Architecture
 
-The bumblebee plugin implements zero-trust principles at every layer:
+The Bumblebee server integration implements zero-trust principles at every layer:
 
 | Principle | Implementation |
 |-----------|---------------|

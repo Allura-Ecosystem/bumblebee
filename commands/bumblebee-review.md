@@ -1,5 +1,5 @@
 ---
-description: Review existing Bumblebee evidence and freshness without changing state.
+description: Review an existing Bumblebee report with Sakura Marginalia for scope, freshness, and evidence of exposure.
 ---
 
 Apply the `bumblebee-review` skill to the user's supplied evidence and question.
