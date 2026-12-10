@@ -1,0 +1,4 @@
+name: bumblebee
+version: "0.1.2"
+description: "Sakura Marginalia reviews existing reports from Perplexity’s Bumblebee scanner for scope, freshness, and evidence of exposure."
+author: Allura-Ecosystem

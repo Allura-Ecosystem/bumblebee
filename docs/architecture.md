@@ -2,7 +2,7 @@
 
 ## Module Structure
 
-The Bumblebee plugin is organized as a single library module under `src/lib/bumblebee/` with HTTP route handlers in `src/app/api/plugins/bumblebee/` and optional UI surfaces in `src/components/bumblebee/`.
+The Bumblebee server integration is organized as a single library module under `src/lib/bumblebee/` with HTTP route handlers in `src/app/api/plugins/bumblebee/` and optional UI surfaces in `src/components/bumblebee/`.
 
 ```
 src/lib/bumblebee/

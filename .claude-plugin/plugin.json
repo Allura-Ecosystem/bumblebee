@@ -1,8 +1,8 @@
 {
   "name": "bumblebee",
-  "displayName": "Bumblebee",
-  "version": "0.1.0",
-  "description": "Supply-chain threat intelligence plugin: pinned Bumblebee scanner wrapped as a governed, policy-gated Allura agent tool for read-only package inventory and vulnerability exposure.",
+  "displayName": "Sakura Marginalia",
+  "version": "0.1.2",
+  "description": "Sakura Marginalia · Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.",
   "author": {
     "name": "Allura-Ecosystem"
   },
@@ -10,34 +10,15 @@
   "keywords": [
     "allura",
     "bumblebee",
+    "sakura-marginalia",
     "supply-chain",
-    "security",
-    "vulnerability",
-    "scanner",
-    "governance"
+    "inventory",
+    "evidence-review"
   ],
   "skills": "./skills/",
-  "agents": "./agents/",
-  "commands": "./commands/",
-  "docs": "./docs/",
-  "interface": {
-    "displayName": "Bumblebee",
-    "shortDescription": "Supply-chain threat intelligence via governed scanner integration.",
-    "longDescription": "Bumblebee wraps a pinned upstream scanner (perplexityai/bumblebee v0.1.2) as a deterministic, policy-gated Allura agent tool. It provides read-only supply-chain inventory, vulnerability exposure intelligence, and downstream handoff to Allura's exposure and governed-response services with zero-trust, fail-closed gates at every stage.",
-    "developerName": "Allura-Ecosystem",
-    "category": "Security",
-    "capabilities": [
-      "Supply-Chain Inventory",
-      "Vulnerability Exposure",
-      "Governed Scanner Integration",
-      "Policy-Gated Ingestion",
-      "Threat Intelligence"
-    ],
-    "defaultPrompt": [
-      "Run a Bumblebee supply-chain scan.",
-      "Check vulnerability exposure for this endpoint.",
-      "Show the latest Bumblebee scan summary.",
-      "Promote the latest Bumblebee batch."
-    ]
-  }
+  "commands": [
+    "./commands/bumblebee-review.md"
+  ],
+  "docs": "https://github.com/Allura-Ecosystem/bumblebee#install-and-use",
+  "icon": "./assets/sakura-marginalia.png"
 }

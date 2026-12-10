@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">Sakura Marginalia</title>
+  <desc id="desc">A cream report page with a dark folded Siamese ear, a blue almond eye, and a notched cherry petal marking a line in the margin.</desc>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- The outer page and its ear share one silhouette. -->
+    <path fill="#FFF3DC" stroke="#392B3A" stroke-width="9"
+      d="M54 48H153L196 22Q201 19 202 26L208 78V207Q208 225 190 225H55Q39 225 39 209V65Q39 48 54 48Z"/>
+    <path fill="#392B3A" d="M145 48L196 22Q201 19 202 26L209 83Q184 74 159 76Q151 68 145 48Z"/>
+    <path fill="none" stroke="#E5C4BA" stroke-width="3.5" d="M151 48L196 21Q201 19 202 26L208 76"/>
+    <path fill="#956D76" d="M166 52L191 36L195 66Q181 59 166 60Z"/>
+    <!-- The eye sits on the page like a reader's first annotation. -->
+    <path fill="#392B3A" d="M65 99Q85 70 119 83Q100 112 65 99Z"/>
+    <path fill="#A9DEE8" d="M78 94Q90 82 105 85Q95 97 78 94Z"/>
+    <path fill="none" stroke="#776575" stroke-width="7" d="M67 133H153M67 158H124M67 182H106"/>
+    <!-- A broad split at the tip keeps the cherry petal distinct at small sizes. -->
+    <path fill="#EB849E" stroke="#532F46" stroke-width="8"
+      d="M148 164C149 143 157 118 178 107C189 101 201 99 210 100L205 117L223 111C228 124 220 137 208 146C193 157 168 165 148 164Z"/>
+    <path fill="none" stroke="#9A4269" stroke-width="5" d="M151 161Q172 149 186 134"/>
+  </g>
+</svg>

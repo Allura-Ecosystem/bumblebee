@@ -1,12 +1,14 @@
 {
   "name": "bumblebee",
-  "version": "0.1.0",
-  "description": "Supply-chain threat intelligence plugin: pinned Bumblebee scanner wrapped as a governed, policy-gated Allura agent tool.",
+  "version": "0.1.2",
+  "description": "Sakura Marginalia · Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.",
   "license": "MIT",
   "files": [
     ".claude-plugin/",
     ".codex-plugin/",
-    "agents/",
+    "plugin.yaml",
+    "__init__.py",
+    "assets/",
     "commands/",
     "docs/",
     "skills/",
