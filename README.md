@@ -10,7 +10,11 @@ Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the pla
 
 ## Install and use
 
-The install ID is `bumblebee`. In Claude Code, use the existing review command.
+Sakura Marginalia 0.1.2 uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
+
+### Claude Code
+
+In Claude Code, add the Allura marketplace, install the plugin, then open the review command.
 
 ```text
 /plugin marketplace add Allura-Ecosystem/allura-plugins
@@ -18,29 +22,32 @@ The install ID is `bumblebee`. In Claude Code, use the existing review command.
 /bumblebee:bumblebee-review
 ```
 
-For Codex, use the [catalog installation guide](https://github.com/Allura-Ecosystem/allura-plugins#codex) and load the `bumblebee-review` skill through the available skill interface.
+### Codex
+
+```sh
+codex plugin marketplace add Allura-Ecosystem/allura-plugins
+codex plugin add bumblebee@allura-ecosystem
+```
+
+Start a new chat and select the `bumblebee-review` skill, or ask Sakura Marginalia to review a report you provide.
 
 ### Hermes
 
-From the root of a local Git checkout of this plugin containing the Hermes preview, install into the selected Hermes profile:
+Install the native plugin from the Allura catalog into your selected Hermes profile.
 
 ```sh
-hermes plugins install "file://$PWD" --ref "$(git rev-parse HEAD)" --enable
+hermes plugins install "https://github.com/Allura-Ecosystem/allura-plugins.git#bumblebee" --enable
 ```
 
-From the root of the Allura plugin **catalog** checkout containing the preview, use `"file://$PWD#bumblebee"` as the install source in the same command.
+Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers one read-only skill and bundles its four reference guides.
 
-In Hermes, ask:
+### What to ask Sakura
 
-> Use the bumblebee:bumblebee-review skill to review the report below. What did the server verify, and what evidence is missing?
+Try one of these prompts with your report.
 
-The plugin registers one read-only skill. The skill and its four reference guides are bundled with the plugin. Hermes can load the skill with `skill_view(name="bumblebee:bumblebee-review")`.
-
-### Example review
-
-Try this with a report you already have.
-
-> Trace this finding to its package, version, and advisory. What has the server verified, and what evidence is missing?
+- Review this Bumblebee summary. What does it cover, and how current is the inventory?
+- This batch was held. What reason does the report give, and what can I still learn from it?
+- Trace this finding to its package, version, and advisory. What has the server verified, and what evidence is missing?
 
 The [review skill](skills/bumblebee-review/SKILL.md) returns findings, source references, reported status, uncertainty, and missing evidence. It can also use an existing authorized read-only connector. It does not install packages, mint credentials, ingest records, promote batches, or remediate endpoints.
 
