@@ -6,6 +6,8 @@
   "files": [
     ".claude-plugin/",
     ".codex-plugin/",
+    "plugin.yaml",
+    "__init__.py",
     "assets/",
     "commands/",
     "docs/",

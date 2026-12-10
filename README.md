@@ -20,6 +20,24 @@ The install ID is `bumblebee`. In Claude Code, use the existing review command.
 
 For Codex, use the [catalog installation guide](https://github.com/Allura-Ecosystem/allura-plugins#codex) and load the `bumblebee-review` skill through the available skill interface.
 
+### Hermes
+
+From the root of a local Git checkout of this plugin containing the Hermes preview, install into the selected Hermes profile:
+
+```sh
+hermes plugins install "file://$PWD" --ref "$(git rev-parse HEAD)" --enable
+```
+
+From the root of the Allura plugin **catalog** checkout containing the preview, use `"file://$PWD#bumblebee"` as the install source in the same command.
+
+In Hermes, ask:
+
+> Use the bumblebee:bumblebee-review skill to review the report below. What did the server verify, and what evidence is missing?
+
+The plugin registers one read-only skill. The skill and its four reference guides are bundled with the plugin. Hermes can load the skill with `skill_view(name="bumblebee:bumblebee-review")`.
+
+### Example review
+
 Try this with a report you already have.
 
 > Trace this finding to its package, version, and advisory. What has the server verified, and what evidence is missing?
@@ -102,7 +120,7 @@ Current server readiness, runtime installation, and endpoint state require evide
 
 - [Framework mapping](docs/framework-mapping.md)
 - [Architecture and data flow](docs/architecture.md)
-- [Transport and authentication](docs/transport.md)
-- [Upstream pin and schema](docs/upstream-pin.md)
-- [State and promotion](docs/state-model.md)
-- [Security and privacy](docs/security.md)
+- [Transport and authentication](skills/bumblebee-review/references/transport.md)
+- [Upstream pin and schema](skills/bumblebee-review/references/upstream-pin.md)
+- [State and promotion](skills/bumblebee-review/references/state-model.md)
+- [Security and privacy](skills/bumblebee-review/references/security.md)
