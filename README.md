@@ -39,7 +39,19 @@ Install the native plugin from the Allura catalog into your selected Hermes prof
 hermes plugins install "https://github.com/Allura-Ecosystem/allura-plugins.git#bumblebee" --enable
 ```
 
-Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers one read-only skill and bundles its reference guides.
+Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers a read-only review skill, a local draft checker and a final check for branded reports.
+
+### Reading level
+
+Sakura checks English reports and their numbered steps against a sixth-grade target. She revises difficult text up to three times. The checker scores visible prose, including the lead and actions, and scores the actions separately. It skips the title, section headings and list numbers. Both Flesch–Kincaid estimates must be at most 6.0. The score measures reading difficulty. Check the facts and suggested actions against the source too.
+
+Hermes uses `sakura_check_report`. Claude Code and Codex use the same [local checker](skills/bumblebee-review/scripts/check_report.py) when local commands are available. Give the checker Python 3 and textstat 0.7.13. If needed, prepare the offline cache once before reviewing any reports.
+
+```sh
+uv run --no-project --with textstat==0.7.13 python -I -c "import textstat"
+```
+
+The checker reads a draft from standard input. It uses installed textstat or the offline uv cache. A draft label means the check failed or could not run. Hermes also checks the final branded reply and flags failures. Streaming clients may display text before that final check.
 
 ### Review a Cloudflare report
 
@@ -78,7 +90,7 @@ Missing evidence is not a clean security result. A previous review is not a new 
 Supplied scan or exposure evidence
   → Review scope, source, freshness, and reported state
   → Distinguish verified findings from incomplete claims
-  → Return cited findings and missing evidence
+  → Draft findings and next steps, check reading level and revise
 ```
 
 This flow describes the installed skill. The optional server architecture below has additional deployment and authorization requirements.

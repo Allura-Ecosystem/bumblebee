@@ -1,7 +1,7 @@
 {
   "name": "bumblebee",
   "displayName": "Sakura Marginalia",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Sakura Marginalia reviews Cloudflare code audits and Bumblebee inventory reports. See what each report found, what is missing, and what to do next.",
   "author": {
     "name": "Allura-Ecosystem"
