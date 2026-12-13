@@ -2,15 +2,15 @@
 
 <img src="assets/sakura-marginalia.png" width="96" height="96" alt="A cream report page with a dark Siamese ear and a pink petal bookmark.">
 
-Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.
+Sakura Marginalia reviews Cloudflare code audits and Bumblebee inventory reports. See what each report found, what is missing, and what to do next.
 
-Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin an existing report from Perplexity’s Bumblebee scanner and a question. Sakura points to the relevant timestamp, package, or advisory and tells you where the evidence runs out.
+Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin a report from Perplexity’s Bumblebee scanner or Cloudflare’s security-audit skill. Sakura points to the package or line of code behind a claim and tells you where the evidence runs out.
 
 > **AI-Assisted Documentation** — this guide was prepared with AI assistance. Source code and current runtime evidence remain authoritative.
 
 ## Install and use
 
-Sakura Marginalia 0.1.2 uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
+Sakura Marginalia uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
 
 ### Claude Code
 
@@ -39,7 +39,15 @@ Install the native plugin from the Allura catalog into your selected Hermes prof
 hermes plugins install "https://github.com/Allura-Ecosystem/allura-plugins.git#bumblebee" --enable
 ```
 
-Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers one read-only skill and bundles its four reference guides.
+Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers one read-only skill and bundles its reference guides.
+
+### Review a Cloudflare report
+
+Give Sakura a finished `FINAL-REPORT.md` or `final.json` from a full Cloudflare audit, or the deeper audit’s `REPORT.md` or `findings.json`. Include coverage notes if you have them.
+
+> Which issues did the code audit confirm? Which still need a check? Explain what we should do next.
+
+You can also supply a Bumblebee report. Sakura labels findings from code and observations from the machine separately. If a name appears in both, she asks which build is installed and whether the reported conditions apply.
 
 ### What to ask Sakura
 
