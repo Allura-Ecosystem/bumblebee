@@ -1,5 +1,5 @@
 ---
-description: Review an existing Bumblebee report with Sakura Marginalia for scope, freshness, and evidence of exposure.
+description: Review an existing Cloudflare code audit or Bumblebee inventory report with Sakura Marginalia.
 ---
 
 Apply the `bumblebee-review` skill to the user's supplied evidence and question.

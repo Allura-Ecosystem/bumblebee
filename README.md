@@ -2,15 +2,32 @@
 
 <img src="assets/sakura-marginalia.png" width="96" height="96" alt="A cream report page with a dark Siamese ear and a pink petal bookmark.">
 
-Read a Bumblebee report with Sakura’s notes on what’s current, what’s missing, and which findings the server verified.
+Sakura Marginalia turns existing Perplexity Bumblebee scans and Cloudflare code audits into plain-language reports. Version 0.2.1 checks the reading level of each English report and its action list separately. Both must score at or below grade six to pass.
 
-Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin an existing report from Perplexity’s Bumblebee scanner and a question. Sakura points to the relevant timestamp, package, or advisory and tells you where the evidence runs out.
+Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin a report from Perplexity’s Bumblebee scanner or Cloudflare’s security-audit skill. Sakura points to the package or line of code behind a claim and tells you where the evidence runs out.
 
 > **AI-Assisted Documentation** — this guide was prepared with AI assistance. Source code and current runtime evidence remain authoritative.
 
 ## Install and use
 
-Sakura Marginalia 0.1.2 uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
+Sakura Marginalia uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
+
+| Platform | 0.2.1 test coverage |
+|---|---|
+| Codex | Live report review and reading check |
+| Hermes | Live report review and reading check |
+| Claude Code | **Compatibility tested only** — installation, skill discovery, and local reading checks |
+
+### Set up the reading check once
+
+Use Python 3 with `textstat` 0.7.13. If your host already has it, skip this step. For a sandbox with a read-only package cache, create a separate Python environment outside the sandbox. On Linux or macOS with [uv](https://docs.astral.sh/uv/), run these commands from your terminal.
+
+```sh
+uv venv --no-project "$HOME/.local/share/sakura-marginalia/readability"
+uv pip install --python "$HOME/.local/share/sakura-marginalia/readability/bin/python" textstat==0.7.13
+```
+
+The checker finds this environment automatically. It can also use a prepared offline uv cache if the host lets uv lock the cache. The checker reads draft text locally. Your chosen AI host still handles the report you give it.
 
 ### Claude Code
 
@@ -39,7 +56,29 @@ Install the native plugin from the Allura catalog into your selected Hermes prof
 hermes plugins install "https://github.com/Allura-Ecosystem/allura-plugins.git#bumblebee" --enable
 ```
 
-Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers one read-only skill and bundles its four reference guides.
+Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers a read-only review skill, a local draft checker and a final check for branded reports.
+
+### Review a Bumblebee report
+
+Attach a scan summary and ask this question.
+
+> Use Sakura Marginalia to review this Bumblebee report from my machine. What should I do next?
+
+The report opens with the result, lists what the scan covered, and explains what the evidence leaves open. It ends with one to three actions. For example, if the scan found no matches, compare the folders it checked with the folders where you keep your tools. A scan can miss software in other places and risks outside its lists.
+
+### How the reading check works
+
+Sakura checks English reports and their numbered steps against a sixth-grade target. She revises difficult text up to three times. The checker scores visible prose, including the lead and actions, and scores the actions separately. It skips the title, section headings and list numbers. Both Flesch–Kincaid estimates must be at most 6.0. The score measures reading difficulty. Check the facts and suggested actions against the source too.
+
+Hermes uses `sakura_check_report`. Claude Code and Codex run the same [local checker](skills/bumblebee-review/scripts/check_report.py) when local commands are available. A draft label means a check failed or could not run. If the checker is unavailable, complete the setup above and ask Sakura to check the draft again. Hermes also checks the final branded reply and flags failures. Streaming clients may display text before that final check.
+
+### Review a Cloudflare report
+
+Give Sakura a finished `FINAL-REPORT.md` or `final.json` from a full Cloudflare audit, or the deeper audit’s `REPORT.md` or `findings.json`. Include coverage notes if you have them.
+
+> Which issues did the code audit confirm? Which still need a check? Explain what we should do next.
+
+You can also supply a Bumblebee report. Sakura labels findings from code and observations from the machine separately. If a name appears in both, she asks which build is installed and whether the reported conditions apply.
 
 ### What to ask Sakura
 
@@ -70,7 +109,7 @@ Missing evidence is not a clean security result. A previous review is not a new 
 Supplied scan or exposure evidence
   → Review scope, source, freshness, and reported state
   → Distinguish verified findings from incomplete claims
-  → Return cited findings and missing evidence
+  → Draft findings and next steps, check reading level and revise
 ```
 
 This flow describes the installed skill. The optional server architecture below has additional deployment and authorization requirements.
