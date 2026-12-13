@@ -12,6 +12,12 @@ Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the pla
 
 Sakura Marginalia uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
 
+| Platform | 0.2.1 test coverage |
+|---|---|
+| Codex | Live report review and reading check |
+| Hermes | Live report review and reading check |
+| Claude Code | **Compatibility tested only** — installation, skill discovery, and local reading checks |
+
 ### Set up the reading check once
 
 Use Python 3 with `textstat` 0.7.13. If your host already has it, skip this step. For a sandbox with a read-only package cache, create a separate Python environment outside the sandbox. On Linux or macOS with [uv](https://docs.astral.sh/uv/), run these commands from your terminal.
