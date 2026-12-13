@@ -2,7 +2,7 @@
 
 <img src="assets/sakura-marginalia.png" width="96" height="96" alt="A cream report page with a dark Siamese ear and a pink petal bookmark.">
 
-Sakura Marginalia reviews Cloudflare code audits and Bumblebee inventory reports. See what each report found, what is missing, and what to do next.
+Sakura Marginalia turns existing Perplexity Bumblebee scans and Cloudflare code audits into plain-language reports. Version 0.2.1 checks the reading level of each English report and its action list separately. Both must score at or below grade six to pass.
 
 Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the place in a report where you can check a finding. Give this Allura plugin a report from Perplexity’s Bumblebee scanner or Cloudflare’s security-audit skill. Sakura points to the package or line of code behind a claim and tells you where the evidence runs out.
 
@@ -11,6 +11,17 @@ Sakura is a Siamese cat whose name means cherry blossom. Her petal marks the pla
 ## Install and use
 
 Sakura Marginalia uses the install ID `bumblebee` on Claude Code, Codex, and Hermes.
+
+### Set up the reading check once
+
+Use Python 3 with `textstat` 0.7.13. If your host already has it, skip this step. For a sandbox with a read-only package cache, create a separate Python environment outside the sandbox. On Linux or macOS with [uv](https://docs.astral.sh/uv/), run these commands from your terminal.
+
+```sh
+uv venv --no-project "$HOME/.local/share/sakura-marginalia/readability"
+uv pip install --python "$HOME/.local/share/sakura-marginalia/readability/bin/python" textstat==0.7.13
+```
+
+The checker finds this environment automatically. It can also use a prepared offline uv cache if the host lets uv lock the cache. The checker reads draft text locally. Your chosen AI host still handles the report you give it.
 
 ### Claude Code
 
@@ -41,17 +52,19 @@ hermes plugins install "https://github.com/Allura-Ecosystem/allura-plugins.git#b
 
 Ask Hermes to use `bumblebee:bumblebee-review` with your report. The plugin registers a read-only review skill, a local draft checker and a final check for branded reports.
 
-### Reading level
+### Review a Bumblebee report
+
+Attach a scan summary and ask this question.
+
+> Use Sakura Marginalia to review this Bumblebee report from my machine. What should I do next?
+
+The report opens with the result, lists what the scan covered, and explains what the evidence leaves open. It ends with one to three actions. For example, if the scan found no matches, compare the folders it checked with the folders where you keep your tools. A scan can miss software in other places and risks outside its lists.
+
+### How the reading check works
 
 Sakura checks English reports and their numbered steps against a sixth-grade target. She revises difficult text up to three times. The checker scores visible prose, including the lead and actions, and scores the actions separately. It skips the title, section headings and list numbers. Both Flesch–Kincaid estimates must be at most 6.0. The score measures reading difficulty. Check the facts and suggested actions against the source too.
 
-Hermes uses `sakura_check_report`. Claude Code and Codex use the same [local checker](skills/bumblebee-review/scripts/check_report.py) when local commands are available. Give the checker Python 3 and textstat 0.7.13. If needed, prepare the offline cache once before reviewing any reports.
-
-```sh
-uv run --no-project --with textstat==0.7.13 python -I -c "import textstat"
-```
-
-The checker reads a draft from standard input. It uses installed textstat or the offline uv cache. A draft label means the check failed or could not run. Hermes also checks the final branded reply and flags failures. Streaming clients may display text before that final check.
+Hermes uses `sakura_check_report`. Claude Code and Codex run the same [local checker](skills/bumblebee-review/scripts/check_report.py) when local commands are available. A draft label means a check failed or could not run. If the checker is unavailable, complete the setup above and ask Sakura to check the draft again. Hermes also checks the final branded reply and flags failures. Streaming clients may display text before that final check.
 
 ### Review a Cloudflare report
 

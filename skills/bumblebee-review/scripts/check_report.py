@@ -52,17 +52,24 @@ def check_report(draft, grade):
     return result
 
 
+def checker_command():
+    # A sandbox may read installed packages but cannot take a uv cache lock.
+    env = Path.home() / ".local" / "share" / "sakura-marginalia" / "readability"
+    python = env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+    args = ["-I", str(Path(__file__).resolve()), "--cached"]
+    if python.is_file():
+        return [str(python), *args]
+    return ["uv", "run", "--no-config", "--offline", "--no-python-downloads",
+            "--no-project", "--with", "textstat==0.7.13", "python", *args]
+
+
 def main():
-    # Reuse a cached, isolated installation if the host lacks textstat.
     try:
         from textstat import flesch_kincaid_grade
     except ImportError:
         if "--cached" not in sys.argv:
-            command = ["uv", "run", "--no-config", "--offline", "--no-python-downloads",
-                       "--no-project", "--with", "textstat==0.7.13", "python", "-I",
-                       str(Path(__file__).resolve()), "--cached"]
             try:
-                cached = subprocess.run(command, timeout=12, capture_output=True)
+                cached = subprocess.run(checker_command(), timeout=12, capture_output=True)
                 if cached.returncode in (0, 1) and cached.stdout:
                     sys.stdout.buffer.write(cached.stdout)
                     return cached.returncode
